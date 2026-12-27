@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "halfpage": {
+      "type": "http",
+      "url": "https://api.halfpagetechnologies.com/backend/mcp"
+    }
+  }
+}

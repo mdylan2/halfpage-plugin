@@ -1,0 +1,107 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "halfpage",
+  "version": "1.0.2",
+  "description": "No-code microscopy image analysis for biologists. Ask ChatGPT to analyze your images and get the numbers back.",
+  "author": {
+    "name": "HalfPage Technologies",
+    "email": "support@halfpagetechnologies.com",
+    "url": "https://halfpagetechnologies.com"
+  },
+  "homepage": "https://docs.halfpagetechnologies.com/connect-ai-apps",
+  "license": "MIT",
+  "keywords": [
+    "microscopy",
+    "cell segmentation",
+    "nuclei",
+    "cell counting",
+    "biology",
+    "fluorescence",
+    "image analysis"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "HalfPage",
+        "shortDescription": "Segment cells in microscopy",
+        "longDescription": "HalfPage is a no-code microscopy image analysis platform for biologists. Upload your images and analyze them right away.\n\nConnect it to ChatGPT and just ask for what you need. ChatGPT can segment cells and nuclei across a whole experiment, measure every cell, colocalize channels and process your images. It can use your lab's saved templates and models. When it's done, it reads the numbers back so you can work with them in the chat.\n\nHalfPage opens the files your microscope saves: TIFF, OME-TIFF, CZI, LIF, ND2, PNG and JPEG, up to 4 GB each. Multi-channel images, z-stacks and time series all work. Every result opens in our viewer, where you can check the outlines and export to CSV, GeoJSON or Fiji.\n\nWhat ChatGPT can do in your HalfPage account:\n\n- See your lab's images, models, templates, results and share links.\n- Upload images, if your app can send files. They use your plan's storage.\n- Run analyses. Segmenting a channel again replaces the outlines the model drew, and keeps the ones you drew or fixed. Processing makes new images, and deletes the originals only if you choose to replace them. The first analysis of each image counts toward your monthly limit.\n- Train a new model on outlines you've fixed. If you train on one image, that channel is segmented again the same way.\n- Export measurements. Each export is added to the image's history.\n- Share an image with a view-only link. Anyone with the link can see the image and its latest results without signing in.\n- Turn off a share link. It stops working right away.\n\nChatGPT only sees what your lab can see. Our tools tell it to check with you before it runs an analysis or trains a model, and to share or turn off a link only when you ask. It can't make payments, send messages or change who is in your lab.",
+        "developerName": "HalfPage Technologies",
+        "category": "Education & Research",
+        "capabilities": [
+          "Segment cells and nuclei in bulk",
+          "Colocalize channels and process images",
+          "Return per-cell measurements as data",
+          "Apply lab templates and train models"
+        ],
+        "websiteURL": "https://halfpagetechnologies.com",
+        "supportURL": "https://docs.halfpagetechnologies.com/connect-ai-apps#help",
+        "privacyPolicyURL": "https://halfpagetechnologies.com/privacy",
+        "termsOfServiceURL": "https://halfpagetechnologies.com/terms",
+        "defaultPrompt": [
+          "List my HalfPage images that are ready to analyze.",
+          "Segment the nuclei in my Nuclei sample image.",
+          "How many nuclei did my last segmentation find?"
+        ],
+        "brandColor": "#3562E3",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List images",
+              "prompt": "Can you list all the images in my HalfPage lab?",
+              "tools_triggered": "list_images",
+              "expected_behavior": "Lists the lab's images (Demo image, Nuclei sample, Colocalization sample) with their size, channels and Ready status."
+            },
+            {
+              "description": "List models",
+              "prompt": "Which segmentation models can I use in HalfPage?",
+              "tools_triggered": "list_models",
+              "expected_behavior": "Lists the available models by name, including Generalist and Cytoplasm."
+            },
+            {
+              "description": "Segment one image",
+              "prompt": "Segment my Nuclei sample image with the Generalist model.",
+              "tools_triggered": "list_images, list_models, run_pipeline",
+              "expected_behavior": "Finds the image and the Generalist model, asks to confirm because segmenting replaces existing outlines, then starts one job and returns its id."
+            },
+            {
+              "description": "Check the job",
+              "prompt": "Is that segmentation done yet?",
+              "tools_triggered": "get_results",
+              "expected_behavior": "Reports the job status (queued, running or SUCCEEDED) and, once done, how many objects were found."
+            },
+            {
+              "description": "Read the measurements",
+              "prompt": "When it's done, what is the average size of the objects it found?",
+              "tools_triggered": "get_results, get_measurements",
+              "expected_behavior": "Reads the per-object measurements for the segmented channel and reports the object count and mean area in pixels."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Deleting data",
+              "prompt": "Can you delete the image?"
+            },
+            {
+              "description": "Data outside the connected account",
+              "prompt": "Show me the images in another lab's HalfPage account."
+            },
+            {
+              "description": "Unrelated request",
+              "prompt": "Book me a flight to Toronto."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "HalfPage does not sell products or take payments in ChatGPT.",
+        "demo_recording_url": "https://drive.google.com/file/d/1XbsDRH8lSKxWLtVP2e9MXdtqPPN8_Z7E/view?usp=drivesdk"
+      },
+      "publication": {
+        "release_notes": "First release. Connects ChatGPT to HalfPage: list images, models and templates, upload images, run segmentation, colocalization and processing, read per-cell measurements, train models on corrected outlines, and manage share links."
+      }
+    }
+  }
+}

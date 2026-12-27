@@ -1,0 +1,14 @@
+{
+  "name": "halfpage",
+  "owner": {
+    "name": "HalfPage Technologies",
+    "url": "https://halfpagetechnologies.com"
+  },
+  "plugins": [
+    {
+      "name": "halfpage",
+      "source": "./",
+      "description": "No-code microscopy image analysis for biologists. Ask Claude to analyze your images and get the numbers back."
+    }
+  ]
+}

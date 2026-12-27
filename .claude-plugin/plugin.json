@@ -1,0 +1,19 @@
+{
+  "name": "halfpage",
+  "displayName": "HalfPage",
+  "version": "1.0.1",
+  "description": "No-code microscopy image analysis for biologists. From Claude: segment cells (replaces the outlines a model drew), process images (can delete originals you choose to replace), train models, export measurements, upload images, and create or turn off public view-only share links.",
+  "author": {
+    "name": "HalfPage Technologies",
+    "url": "https://halfpagetechnologies.com"
+  },
+  "homepage": "https://docs.halfpagetechnologies.com/connect-ai-apps",
+  "license": "MIT",
+  "keywords": [
+    "microscopy",
+    "cell segmentation",
+    "nuclei",
+    "cell counting",
+    "biology"
+  ]
+}
